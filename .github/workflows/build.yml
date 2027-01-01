@@ -36,7 +36,6 @@ jobs:
           gradle-version: '8.9'
 
       - name: Compilar APK
-            - name: Compilar APK
     shell: bash
     run: |
       cat << 'EOF' > /tmp/init.gradle
