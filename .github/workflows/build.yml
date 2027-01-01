@@ -34,7 +34,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-        - name: Compilar APK
+      - name: Compilar APK
     run: |
       printf '%s\n' 'allprojects {' '  tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {' '    kotlinOptions.jvmTarget = "17"' '  }' '}' > /tmp/init.gradle
       gradle assembleDebug --init-script /tmp/init.gradle -Dorg.gradle.jvmargs="-Xmx2g"
