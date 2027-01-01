@@ -18,7 +18,7 @@ jobs:
       - name: Preparar archivos
         run: |
           ZIP=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
-          mkdir /tmp/proyecto
+          mkdir -p /tmp/proyecto
           unzip -q "$ZIP" -d /tmp/proyecto
           DIR=$(find /tmp/proyecto -name settings.gradle.kts -printf '%h\n' | head -n 1)
           cp -a "$DIR/." .
@@ -35,20 +35,13 @@ jobs:
           gradle-version: '8.9'
 
       - name: Compilar APK
-        shell: bash
         run: |
-          cat << 'EOF' > /tmp/init.gradle
-          allprojects {
-            tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-              kotlinOptions.jvmTarget = '1.8'
-            }
-          }
-          EOF
+          echo "allprojects { tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions.jvmTarget = '1.8' } }" > /tmp/init.gradle
           gradle assembleDebug --init-script /tmp/init.gradle -Dorg.gradle.jvmargs="-Xmx2g"
 
-        - name: Guardar APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: Reloj-Arcoiris-APK
-      path: '**/outputs/apk/**/*.apk'
-      if-no-files-found: error
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Reloj-Arcoiris-APK
+          path: '**/outputs/apk/**/*.apk'
+          if-no-files-found: error
