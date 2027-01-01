@@ -34,10 +34,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Compilar APK
-        run: |
-          echo "allprojects { tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions.jvmTarget = '1.8' } }" > /tmp/init.gradle
-          gradle assembleDebug --init-script /tmp/init.gradle -Dorg.gradle.jvmargs="-Xmx2g"
+        - name: Compilar APK
+    run: |
+      printf '%s\n' 'allprojects {' '  tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {' '    kotlinOptions.jvmTarget = "17"' '  }' '}' > /tmp/init.gradle
+      gradle assembleDebug --init-script /tmp/init.gradle -Dorg.gradle.jvmargs="-Xmx2g"
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
