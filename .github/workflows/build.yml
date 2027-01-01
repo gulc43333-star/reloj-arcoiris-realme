@@ -1,6 +1,4 @@
-
-
-      - name: Compilar Reloj Arcoiris
+     - name: Compilar Reloj Arcoiris
 
        on:
        workflow_dispatch:
