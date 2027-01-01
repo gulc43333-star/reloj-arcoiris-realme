@@ -1,8 +1,8 @@
-     - name: Compilar Reloj Arcoiris
+name: Compilar Reloj Arcoiris
 
-       on:
-       workflow_dispatch:
-       push:
+on:
+  workflow_dispatch:
+  push:
     paths:
       - '**.zip'
       - '.github/workflows/build.yml'
