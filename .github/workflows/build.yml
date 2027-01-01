@@ -36,8 +36,8 @@ jobs:
 
         - name: Compilar APK
       run: |
-      echo "YWxscHJvamVjdHMgewoJdGFza3Mud2l0aFR5cGUob3JnLmpldGJyYWlucy5rb3RsaW4uZ3JhZGxlLnRhc2tzLktvdGxpbkNvbXBpbGUpLmNvbmZpZ3VyZUVhY2ggewoJa290bGluT3B0aW9ucy5qdm1UYXJnZXQgPSAiMTciCgl9Cn0K" | base64 -d > /tmp/init.gradle
-  gradle assembleDebug --init-script /tmp/init.gradle -Dorg.gradle.jvmargs="-Xmx2g"
+      echo "YWxscHJvamVjdHMgewoJdGFza3Mud2l0aFR5cGUob3JnLmpldGJyYWlucy5rb3RsaW4uZ3JhZGxlLnRhc2tzLktvdGxpbkNvbXBpbGUpLmNvbmZpZ3VyZUVhY2ggewoJa290bGluT3B0aW9ucy5qdm1UYXJnZXQgPSAiMTciCgl9Cn0K" | base64 -d > /tmp/init.gradle 
+       gradle assembleDebug --init-script /tmp/init.gradle -Dorg.gradle.jvmargs="-Xmx2g"
       
       
       - name: Guardar APK
